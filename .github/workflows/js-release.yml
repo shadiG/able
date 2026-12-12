@@ -29,4 +29,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
-        run: gh release create "$TAG" *.tgz --title "$TAG" --notes "Install: npm install <tarball URL>. See js/README.md."
+        run: |
+          gh release create "$TAG" *.tgz --title "$TAG" --notes "Install: npm install <tarball URL>. See js/README.md."
