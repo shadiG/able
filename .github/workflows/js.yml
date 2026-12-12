@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   check:
-    name: '@able/core + @able/react'
+    name: '@shadig/able-core + @shadig/able-react'
     runs-on: ubuntu-latest
     defaults:
       run:

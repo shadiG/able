@@ -7,8 +7,8 @@
     "packages/react"
   ],
   "scripts": {
-    "build": "npm run build -w @able/core && npm run build -w @able/react",
-    "typecheck": "npm run typecheck -w @able/core && npm run typecheck -w @able/react",
+    "build": "npm run build -w @shadig/able-core && npm run build -w @shadig/able-react",
+    "typecheck": "npm run typecheck -w @shadig/able-core && npm run typecheck -w @shadig/able-react",
     "test": "vitest run",
     "check": "npm run typecheck && npm run test && npm run build"
   },

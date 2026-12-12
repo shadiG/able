@@ -2,7 +2,7 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { StrictMode, useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { Able, AbleStore, Fetchable, PagedList, Progressable } from '@able/core';
+import { Able, AbleStore, Fetchable, PagedList, Progressable } from '@shadig/able-core';
 import {
   AbleUIProvider,
   createStoreContext,

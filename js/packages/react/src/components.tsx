@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
-import type { Fetchable, PagedList, Progressable } from '@able/core';
+import type { Fetchable, PagedList, Progressable } from '@shadig/able-core';
 import { useAbleUI } from './ui.js';
 
 export interface FetchableViewProps<D> {

@@ -2,9 +2,9 @@
 
 The Able concepts from the Dart package, for TypeScript and React:
 
-- **`@able/core`** — `Fetchable<D>`, `Progressable`, combining, `AbleStore` (the counterpart of
+- **`@shadig/able-core`** — `Fetchable<D>`, `Progressable`, combining, `AbleStore` (the counterpart of
   `AbleCubit`), paging, retry. No dependencies; works with any framework.
-- **`@able/react`** — `useAble`, `useStore`, `createStoreContext`, and components that render
+- **`@shadig/able-react`** — `useAble`, `useStore`, `createStoreContext`, and components that render
   Fetchables and Progressables.
 
 The behavior both ports share is specified in [`../spec`](../spec/README.md).
@@ -40,8 +40,8 @@ It is enforced twice:
 ## Quick start (React)
 
 ```tsx
-import { AbleStore, Fetchable, Progressable } from '@able/core';
-import { FetchableListView, ProgressableButton, useAble, useStore } from '@able/react';
+import { AbleStore, Fetchable, Progressable } from '@shadig/able-core';
+import { FetchableListView, ProgressableButton, useAble, useStore } from '@shadig/able-react';
 
 type TodosState = { todosF: Fetchable<Todo[]>; addP: Progressable };
 

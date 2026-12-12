@@ -1,8 +1,8 @@
 {
-  "name": "@able/core",
+  "name": "@shadig/able-core",
   "version": "0.1.0",
   "description": "Able for TypeScript: Fetchable and Progressable async-state values and a framework-agnostic store whose state holds nothing else.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "sideEffects": false,
   "main": "./dist/index.js",
@@ -13,9 +13,21 @@
       "import": "./dist/index.js"
     }
   },
-  "files": ["dist", "README.md"],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shadiG/able.git",
+    "directory": "js/packages/core"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

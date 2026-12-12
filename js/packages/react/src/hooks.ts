@@ -1,5 +1,5 @@
 import { createContext, createElement, useCallback, useContext, useEffect, useReducer, useRef, useSyncExternalStore, type ReactNode } from 'react';
-import { defaultEquals, type AbleStore, type Equals } from '@able/core';
+import { defaultEquals, type AbleStore, type Equals } from '@shadig/able-core';
 
 type AnyStore = AbleStore<any>;
 type StateOf<St> = St extends AbleStore<infer S> ? S : never;

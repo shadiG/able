@@ -2,7 +2,7 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "noEmit": true,
-    "paths": { "@able/core": ["../core/src/index.ts"] }
+    "paths": { "@shadig/able-core": ["../core/src/index.ts"] }
   },
   "include": ["src", "test"]
 }

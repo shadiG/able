@@ -89,4 +89,4 @@ the first page key while keeping the old items until it arrives.
 Proposed next: Kotlin (Jetpack Compose, `StateFlow`) and Swift (SwiftUI, `@Observable`). Both map
 directly: sealed classes / enums with associated values for the two value types, a base
 `ViewModel`/`ObservableObject` for the store, coroutines/`Task` cancellation for keys.
-Vue, Svelte, Solid and Angular can use `@able/core` as is, since stores only need a `subscribe`.
+Vue, Svelte, Solid and Angular can use `@shadig/able-core` as is, since stores only need a `subscribe`.
