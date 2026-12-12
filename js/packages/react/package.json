@@ -1,0 +1,28 @@
+{
+  "name": "@able/react",
+  "version": "0.1.0",
+  "description": "React bindings for Able: hooks and components that render Fetchable and Progressable values.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "peerDependencies": {
+    "@able/core": "^0.1.0",
+    "react": ">=18.0.0"
+  }
+}
