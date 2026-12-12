@@ -36,6 +36,10 @@ The state rule is now enforced, plus hardening and a few features. Tests are in
   `ephemeral/`) are no longer tracked.
 * CI runs with read-only repository permissions.
 
+### Packaging
+* MIT license (was a TODO), pub.dev metadata (`repository`, `issue_tracker`, `topics`) and a
+  `.pubignore` that keeps platform runners, `able_lints` and tooling out of the archive.
+
 ## 0.2.0
 
 New features. Each has tests in `test/features_test.dart`; docs are in `rules/patterns.md`

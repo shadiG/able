@@ -4,6 +4,12 @@ description: >-
   Progressable value types, AbleCubit execution helpers, and widgets that
   render them.
 version: 0.3.0
+repository: https://github.com/shadiG/able
+issue_tracker: https://github.com/shadiG/able/issues
+topics:
+  - state-management
+  - bloc
+  - async
 
 environment:
   # material_ui (Flutter's Material library, moved out of the SDK in 3.47)

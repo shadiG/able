@@ -1,0 +1,22 @@
+# Kept out of the pub.dev archive: platform runners, build output, the
+# separate able_lints package, the examples' platform folders and tooling.
+android/
+ios/
+linux/
+macos/
+windows/
+build/
+able_lints/
+tool/
+.github/
+example/*/android/
+example/*/ios/
+example/*/linux/
+example/*/macos/
+example/*/windows/
+example/*/web/
+example/*/build/
+example/*/.idea/
+example/*/*.iml
+.dart_tool/
+pubspec.lock
