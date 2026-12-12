@@ -81,13 +81,39 @@ after an `await` (a freshly sorted list, a computed bool, a value read from anot
 just re-wrap it before `rebuild`, rather than routing every field update through
 `futureAsFetchable`/`futureAsProgressable`. See [[patterns]] for concrete examples.
 
-## Naming convention for state fields
+## The state field rule (enforced)
 
-By convention (not enforced by the package, but required by every consumer — see
-[[patterns]]): a `Fetchable<T>` field is suffixed `F` (`contactsF`, `userStateF`), a
-`Progressable` field is suffixed `P` (`saveContactsP`, `signInP`). This lets `mapFStream`/
-`mapPStream`/`executeSF`/`executeSP` call sites read as "the F field" / "the P field" without
-extra type annotations, and keeps `state.rebuild((b) => b..xF = ...)` unambiguous at a glance.
+**Every field of an `AbleCubit` state MUST be a `Fetchable<D>` or a `Progressable`.** No plain
+`int`, `bool`, `String`, list or nullable `Fetchable` — not even for a value that never loads.
+
+```dart
+// WRONG                               // RIGHT
+abstract class EventState ... {        abstract class EventState ... {
+  int get dateF;                         Fetchable<int> get dateF;
+  bool get isEditing;                    Fetchable<bool> get isEditingF;
+  Fetchable<User>? get userF;            Fetchable<User> get userF;      // starts Fetchable.idle()
+  String get title => ...;               Fetchable<String> get titleF;   // computed in the cubit
+}                                      }
+```
+
+A value that is known synchronously is wrapped: `5.asFetchable()`,
+`Fetchable<Region?>.success(null)`. A value derived from other fields is computed in the cubit
+(`combineNFStreams`, `mapSuccess`) and stored as its own `Fetchable`, not exposed as a getter
+on the state. This keeps one vocabulary for everything a screen reads: the same widgets,
+combinators, `mapFStream` and matchers work on every field, and no field can be in a state the
+four-state model can't describe.
+
+The rule covers the state's own getters and fields, concrete or abstract, and those it inherits
+from app classes. `static` members are not state and are allowed.
+
+**Naming:** a `Fetchable<T>` field ends with `F` (`contactsF`, `userStateF`), a `Progressable`
+field with `P` (`saveContactsP`, `signInP`). This lets `mapFStream`/`mapPStream`/`executeSF`/
+`executeSP` call sites read as "the F field" / "the P field" without extra type annotations, and
+keeps `state.rebuild((b) => b..xF = ...)` unambiguous at a glance.
+
+**Enforcement:** `able_lints` reports a wrong type as an error (`able_state_field_not_able`) and a
+missing suffix as a warning (`able_state_field_suffix`), in the IDE and in `dart analyze`, which CI
+runs on every example app. See [[ADR-009-state-fields-are-fetchable-or-progressable]].
 
 See [[fetchable]] for the full `Fetchable`/`Progressable` API and [[cubits]] for how state
 transitions are driven through `AbleCubit`.

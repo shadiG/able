@@ -2,7 +2,7 @@ import 'package:able/src/common/able_config.dart';
 import 'package:able/src/fetchable/export.dart';
 import 'package:able/src/paging/paged_list.dart';
 import 'package:able/src/widgets/common.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Builds the footer shown when loading the next page failed. Call [retry]
 /// to try that page again.
@@ -49,8 +49,9 @@ class FetchablePagedListWidget<T> extends StatefulWidget {
   /// Footer while the next page loads. Defaults to a small spinner.
   final BuildBusy? buildLoadingMore;
 
-  /// Footer after the next page failed. Defaults to the error and a Retry
-  /// button.
+  /// Footer after the next page failed. Defaults to `Able.configs.errorWidget`
+  /// when set, otherwise a generic message, plus a Retry button. The default
+  /// never shows the raw error, which can carry server or stack details.
   final BuildLoadMoreError? buildLoadMoreError;
 
   final IndexedWidgetBuilder? separatorBuilder;
@@ -150,7 +151,8 @@ class _LoadMoreErrorFooter extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('$error', textAlign: TextAlign.center),
+            Able.configs.errorWidget?.call(context, error) ??
+                const Text("Couldn't load more.", textAlign: TextAlign.center),
             const SizedBox(height: 8),
             TextButton(onPressed: retry, child: const Text('Retry')),
           ],

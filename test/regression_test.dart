@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:able/able.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -223,8 +223,8 @@ void main() {
           textDirection: TextDirection.ltr,
           child: FetchableWidget<int>(
             fetchable: Fetchable.error(null),
-            buildSuccess: (_, __) => const Text('success'),
-            buildError: (_, __) => const Text('error'),
+            buildSuccess: (_, _) => const Text('success'),
+            buildError: (_, _) => const Text('error'),
           ),
         ),
       );

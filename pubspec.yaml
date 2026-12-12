@@ -3,25 +3,29 @@ description: >-
   Async state management for Flutter on top of flutter_bloc: Fetchable and
   Progressable value types, AbleCubit execution helpers, and widgets that
   render them.
-version: 0.2.0
+version: 0.3.0
 
 environment:
-  sdk: '>=3.0.0 <4.0.0'
-  flutter: ">=3.10.0"
+  # material_ui (Flutter's Material library, moved out of the SDK in 3.47)
+  # needs Dart 3.13 and Flutter 3.47.
+  sdk: '>=3.13.0 <4.0.0'
+  flutter: ">=3.47.0"
 
 dependencies:
   flutter:
     sdk: flutter
-  built_value: ^8.11.1
-  built_collection: ^5.1.1
+  built_value: ^8.13.0
+  # 6.0 only changed asList/asMap to return views; Able works with both.
+  built_collection: '>=5.1.1 <7.0.0'
   rxdart: ^0.28.0
-  bloc: ^9.0.0
+  bloc: ^9.2.0
   flutter_bloc: ^9.1.1
+  material_ui: ^1.13.0
   # Only for package:able/testing.dart; Flutter's test framework pins the version.
-  matcher: ^0.12.16
+  matcher: ^0.12.17
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
-  mockito: ^5.5.0
-  build_runner: ^2.4.6
+  mockito: ^5.9.0
+  build_runner: ^2.17.0

@@ -4,7 +4,7 @@ import 'package:country_listing/domain/entity/country.dart';
 import 'package:country_listing/presentation/extension/int_extension.dart';
 import 'package:country_listing/presentation/extension/region_extension.dart';
 import 'package:country_listing/presentation/view/country_detail/cubit/country_detail_view_cubit.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class CountryDetailView extends StatelessWidget {

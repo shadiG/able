@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 typedef BuildItem<D> = Widget Function(BuildContext context, D element);
 typedef BuildEmpty<D> = Widget Function(BuildContext context);

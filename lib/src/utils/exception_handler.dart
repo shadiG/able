@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:able/src/common/able_type.dart';
 
 typedef HandleException = void Function(dynamic exception, StackTrace stackTrace, AbleType type);
@@ -19,17 +21,27 @@ class ExceptionHandler {
 
   ExceptionHandler._internal();
 
+  /// Passes the error to every subscribed handler.
+  ///
+  /// Handlers run on a copy of the list, so one may unsubscribe itself while
+  /// handling. A handler that throws does not stop the others: its error goes
+  /// to the current zone's uncaught-error handler once they have all run.
   void handleException(dynamic exception, StackTrace stackTrace, AbleType type) {
-    for (final handler in _exceptionHandlers) {
-      handler(exception, stackTrace, type);
+    for (final handler in List.of(_exceptionHandlers)) {
+      try {
+        handler(exception, stackTrace, type);
+      } catch (e, s) {
+        Zone.current.handleUncaughtError(e, s);
+      }
     }
   }
 
   final _exceptionHandlers = <HandleException>[];
 
   /// Adds [handler]. Returns a function that removes it again.
+  /// Subscribing the same handler twice has no extra effect.
   void Function() subscribe(HandleException handler) {
-    _exceptionHandlers.add(handler);
+    if (!_exceptionHandlers.contains(handler)) _exceptionHandlers.add(handler);
     return () => unsubscribe(handler);
   }
 

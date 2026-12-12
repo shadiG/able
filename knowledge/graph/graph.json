@@ -198,6 +198,13 @@
       "summary": "Why able_lints uses analysis_server_plugin rather than custom_lint (0.2.0)."
     },
     {
+      "id": "adr-009",
+      "type": "decision",
+      "name": "ADR-009: State fields are Fetchable or Progressable",
+      "path": "knowledge/decisions/ADR-009-state-fields-are-fetchable-or-progressable.md",
+      "summary": "Why every AbleCubit state field must be a Fetchable/Progressable, and how able_lints enforces it (0.3.0)."
+    },
+    {
       "id": "example-counter",
       "type": "example",
       "name": "counter (example app)",
@@ -665,6 +672,21 @@
       "relation": "uses",
       "to": "able-lints",
       "note": "enabled in analysis_options.yaml"
+    },
+    {
+      "from": "able-lints",
+      "relation": "decided_by",
+      "to": "adr-009"
+    },
+    {
+      "from": "rule-state-management",
+      "relation": "decided_by",
+      "to": "adr-009"
+    },
+    {
+      "from": "adr-009",
+      "relation": "governed_by",
+      "to": "rule-state-management"
     }
   ]
 }
