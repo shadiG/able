@@ -35,11 +35,18 @@ class PagedList<T> {
   final bool hasMore;
 
   /// A new list with [page]'s items added at the end.
-  PagedList<T> append(PageResult<T> page) => PagedList._(
-        items: items.rebuild((b) => b.addAll(page.items)),
-        nextPageKey: page.nextPageKey,
-        hasMore: page.nextPageKey != null,
-      );
+  ///
+  /// The list ends when [page] has no next key, or when it hands back the key
+  /// it was fetched with and no items: a source stuck on one cursor would
+  /// otherwise be asked for the same page forever.
+  PagedList<T> append(PageResult<T> page) {
+    final stuck = page.items.isEmpty && page.nextPageKey == nextPageKey;
+    return PagedList._(
+      items: items.rebuild((b) => b.addAll(page.items)),
+      nextPageKey: page.nextPageKey,
+      hasMore: page.nextPageKey != null && !stuck,
+    );
+  }
 
   @override
   bool operator ==(Object other) =>

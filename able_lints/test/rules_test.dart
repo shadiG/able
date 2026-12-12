@@ -3,6 +3,7 @@
 
 import 'package:able_lints/src/mirror_missing_distinct.dart';
 import 'package:able_lints/src/mirror_missing_take_once_false.dart';
+import 'package:able_lints/src/state_fields.dart';
 import 'package:able_lints/src/then_without_rebuild.dart';
 import 'package:analyzer_testing/analysis_rule/analysis_rule.dart';
 import 'package:analyzer_testing/src/analysis_rule/pub_package_resolution.dart';
@@ -13,6 +14,8 @@ void main() {
     defineReflectiveTests(ThenWithoutRebuildTest);
     defineReflectiveTests(MirrorMissingTakeOnceFalseTest);
     defineReflectiveTests(MirrorMissingDistinctTest);
+    defineReflectiveTests(StateFieldNotAbleTest);
+    defineReflectiveTests(StateFieldSuffixTest);
   });
 }
 
@@ -147,5 +150,106 @@ class MirrorMissingDistinctTest extends AnalysisRuleTest with _Helpers {
   Future<void> test_oneShotNeedsNoDistinct() async {
     await assertNoDiagnostics(inCubit(r'''
     executeSF(other.mapFStream((s) => s.countF), then: (countF) => rebuild(state.rebuild((b) => b..countF = countF)));'''));
+  }
+}
+
+/// Stand-ins for the types the state-field rules resolve.
+const _stateStubs = r'''
+class Fetchable<T> {}
+class SuccessFetchable<T> extends Fetchable<T> {}
+class Progressable {}
+class AbleCubit<S> {
+  AbleCubit(this.state);
+  S state;
+}
+''';
+
+/// [stateBody] as the body of `MyState`, the state of an `AbleCubit`.
+String _withCubit(String stateBody, {String header = 'abstract class MyState'}) =>
+    '$_stateStubs\n$header {\n$stateBody\n}\nclass MyCubit extends AbleCubit<MyState> { MyCubit(super.state); }\n';
+
+@reflectiveTest
+class StateFieldNotAbleTest extends AnalysisRuleTest {
+  @override
+  void setUp() {
+    rule = StateFieldNotAble();
+    super.setUp();
+  }
+
+  Future<void> test_plainGetterIsFlagged() async {
+    final code = _withCubit('''
+  Fetchable<int> get countF;
+  int get dateF;''');
+    await assertDiagnostics(code, [lintAt(code, 'dateF')]);
+  }
+
+  Future<void> test_fieldsAndComputedGettersAreFlagged() async {
+    final code = _withCubit('''
+  MyState(this.loading);
+  final bool loading;
+  String get title => 'x';
+  final Progressable saveP = Progressable();''', header: 'class MyState');
+    await assertDiagnostics(code, [lintAt(code, 'loading'), lintAt(code, 'title')]);
+  }
+
+  Future<void> test_nullableFetchableIsFlagged() async {
+    final code = _withCubit('  Fetchable<int>? get countF;');
+    await assertDiagnostics(code, [lintAt(code, 'countF')]);
+  }
+
+  Future<void> test_inheritedFieldIsFlagged() async {
+    final code = _withCubit('  Fetchable<int> get countF;',
+        header: 'abstract class Base {\n  int get pageSize;\n}\nabstract class MyState implements Base');
+    await assertDiagnostics(code, [lintAt(code, 'pageSize')]);
+  }
+
+  Future<void> test_subclassOfAbleCubitIsChecked() async {
+    final code = '''$_stateStubs
+abstract class MyState {
+  double get ratioF;
+}
+class BaseCubit<S> extends AbleCubit<S> { BaseCubit(super.state); }
+class MyCubit extends BaseCubit<MyState> { MyCubit(super.state); }
+''';
+    await assertDiagnostics(code, [lintAt(code, 'ratioF')]);
+  }
+
+  Future<void> test_fetchableAndProgressableAreFine() async {
+    await assertNoDiagnostics(_withCubit('''
+  Fetchable<int> get countF;
+  SuccessFetchable<String> get nameF;
+  Progressable get saveP;
+  static int get pageSize => 20;'''));
+  }
+
+  Future<void> test_classNotUsedAsCubitStateIsIgnored() async {
+    await assertNoDiagnostics('$_stateStubs\nabstract class Entity {\n  int get id;\n}\n');
+  }
+}
+
+@reflectiveTest
+class StateFieldSuffixTest extends AnalysisRuleTest {
+  @override
+  void setUp() {
+    rule = StateFieldSuffix();
+    super.setUp();
+  }
+
+  Future<void> test_missingSuffixes() async {
+    final code = _withCubit('''
+  Fetchable<int> get count;
+  Progressable get save;
+  Fetchable<int> get okF;
+  Progressable get okP;''');
+    await assertDiagnostics(code, [lintAt(code, 'count'), lintAt(code, 'save')]);
+  }
+
+  Future<void> test_fetchableEndingWithPIsFlagged() async {
+    final code = _withCubit('  Fetchable<int> get stepP;');
+    await assertDiagnostics(code, [lintAt(code, 'stepP')]);
+  }
+
+  Future<void> test_plainTypesAreLeftToTheOtherRule() async {
+    await assertNoDiagnostics(_withCubit('  int get count;'));
   }
 }

@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:able/able.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ProgressableResultPresenter<S> {
@@ -69,7 +69,8 @@ class _ProgressablesResultPresenterState<C extends AbleCubit<S>, S> extends Stat
 
       if (progressable.success != lastProgressable.success && progressable.success) {
         WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-          presenter.onSuccess?.call();
+          // The screen may be gone by the next frame (onSuccess often pops it).
+          if (mounted) presenter.onSuccess?.call();
         });
       }
 

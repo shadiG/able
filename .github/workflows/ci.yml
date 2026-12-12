@@ -5,6 +5,10 @@ on:
     branches: [master]
   pull_request:
 
+# Least privilege: the jobs only read the code.
+permissions:
+  contents: read
+
 jobs:
   package:
     name: able

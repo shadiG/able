@@ -30,6 +30,25 @@ To ensure consistent error handling and display of progress indicators or error 
 ## Example
 Consider a "Sign In" route in your application. If the `SignInFailed` error is expected in this scenario, you can filter it out using the `isExpectedError` callback when calling `Stream.presentF` or `Stream.presentP`. Afterwards, you can handle the error on the UI level and display a corresponding message based on the details contained in the `SignInFailed` exception. The exception or error object can be accessed by reading the `Progressable.error` field.
 
+## The state rule (enforced)
+
+Every field of an `AbleCubit` state is a `Fetchable<D>` or a `Progressable`: no `int get dateF`,
+no `bool get isLoading`. Wrap plain values (`5.asFetchable()`), and name fields with an `F` or `P`
+suffix. The `able_lints` plugin reports a violation as an error; see `CONTRIBUTING.md`.
+
+## New in 0.3.0
+
+- **Debounced calls**: `executeF(..., key: #search, debounce: const Duration(milliseconds: 300))`
+  runs only the last call made within the window. `isExecuting(#search)` tells whether it runs.
+- **`FetchableSelector`**: renders one `Fetchable` field of a cubit and rebuilds only when that
+  field changes.
+- **`withRetry(jitter: ...)`** spreads retries out, and bad arguments now throw in release builds.
+- **Hardening**: finished calls no longer pile up in long-lived cubits; a throwing exception
+  handler or observer no longer breaks the others; `asFuture` fails instead of hanging when its
+  stream ends without a result; the default "load more" error footer no longer shows raw
+  exception text; a paged source stuck on one cursor ends the list instead of being polled forever.
+- Requires Flutter 3.47+ (Material now comes from `package:material_ui`).
+
 ## Beyond the basics (0.2.0)
 
 - **Keep data while reloading**: `state.itemsF.toRefreshing()` keeps the loaded items on screen
@@ -42,8 +61,8 @@ Consider a "Sign In" route in your application. If the `SignInFailed` error is e
   `combineAllF`/`combineAllP`.
 - **Observability**: an `AbleObserver` sees every rebuild and error.
 - **Testing**: `import 'package:able/testing.dart';` for matchers like `isSuccessF(...)`.
-- **Lints**: enable the `able_lints` analyzer plugin to catch a `then:` that never calls
-  `rebuild`, and live mirrors missing `takeOnce: false` or `.distinct()`.
+- **Lints**: enable the `able_lints` analyzer plugin to enforce the state rule above, and to catch
+  a `then:` that never calls `rebuild`, and live mirrors missing `takeOnce: false` or `.distinct()`.
 
 The full rules, recipes and design decisions are in `SKILL.md`, `rules/` and `knowledge/`; a
 working app is in `example/country_listing/`.
