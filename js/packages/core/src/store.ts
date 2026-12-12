@@ -318,6 +318,11 @@ export abstract class AbleStore<S extends AbleStateShape<S>> {
     return run as Execution<Fetchable<FieldData<S[K]>>>;
   }
 
+  /** Whether an execution started with `key` is still running (or waiting out its debounce). */
+  isExecuting(key: ExecutionKey): boolean {
+    return this.#keyed.has(key);
+  }
+
   /** Cancels the running execution started with `key`, if any. */
   cancelExecution(key: ExecutionKey): void {
     const cancel = this.#keyed.get(key);

@@ -48,7 +48,7 @@ holds **only** Fetchable and Progressable fields:
 - no computed getters (`int get dateF`, `get totalF()`): a derived value is either stored by the
   store (derive it from other fields and write it) or computed where it is displayed.
 
-Why: every value a screen shows then has the same four states, the same rendering, and the same
+Dart enforces this with ADR-009 (`knowledge/decisions`). Why: every value a screen shows then has the same four states, the same rendering, and the same
 error handling, and nothing a screen reads can hide work or go stale. Ports enforce the rule as
 early as their language allows (TypeScript: the type system plus a runtime check; Dart: lints).
 Vectors: `conformance/state-rule.json`.
@@ -64,6 +64,8 @@ notifications, and changes state only through:
 - `executeSF` / `executeSP` — present a source (Dart `Stream`, TypeScript `Source`) of values.
   `takeOnce` (default true) stops after the first success.
 - A `key` cancels the running execution with the same key, so only the latest result lands.
+  A keyed execution can be debounced (Dart `debounce:`, TypeScript `debounceMs`), and
+  `isExecuting(key)` tells whether one is running.
 - Errors are never thrown into the UI: a failed source becomes an error value. Unless the
   execution's `isExpectedError` matches, it is also reported to the app-wide handler. A handler
   or observer that throws never breaks the store.

@@ -99,10 +99,12 @@ describe('AbleStore', () => {
     const task = vi.fn(async () => ['x']);
     store.load(task, { key: 'search', debounceMs: 300 });
     store.load(task, { key: 'search', debounceMs: 300 });
+    expect(store.isExecuting('search')).toBe(true);
     const last = store.load(task, { key: 'search', debounceMs: 300 });
     await vi.advanceTimersByTimeAsync(300);
     await last.result;
     expect(task).toHaveBeenCalledTimes(1);
+    expect(store.isExecuting('search')).toBe(false);
   });
 
   it('reports unexpected errors globally and expected ones only in state', async () => {
