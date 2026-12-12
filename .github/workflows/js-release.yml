@@ -1,0 +1,32 @@
+name: JS release
+
+# Attaches @shadig/able-core and @shadig/able-react to a GitHub Release.
+# The packages are never published to npm.
+on:
+  push:
+    tags: ['js-v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: js
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: js/package-lock.json
+      - run: npm ci
+      - run: npm run check
+      - run: npm pack -w @shadig/able-core -w @shadig/able-react
+      - name: Create release with the package tarballs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" *.tgz --title "$TAG" --notes "Install: npm install <tarball URL>. See js/README.md."

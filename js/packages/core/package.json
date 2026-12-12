@@ -1,6 +1,7 @@
 {
   "name": "@shadig/able-core",
   "version": "0.1.0",
+  "private": true,
   "description": "Able for TypeScript: Fetchable and Progressable async-state values and a framework-agnostic store whose state holds nothing else.",
   "license": "MIT",
   "type": "module",
@@ -26,8 +27,5 @@
     "type": "git",
     "url": "git+https://github.com/shadiG/able.git",
     "directory": "js/packages/core"
-  },
-  "publishConfig": {
-    "access": "public"
   }
 }

@@ -1,6 +1,7 @@
 {
   "name": "@shadig/able-react",
   "version": "0.1.0",
+  "private": true,
   "description": "React bindings for Able: hooks and components that render Fetchable and Progressable values.",
   "license": "MIT",
   "type": "module",
@@ -30,8 +31,5 @@
     "type": "git",
     "url": "git+https://github.com/shadiG/able.git",
     "directory": "js/packages/react"
-  },
-  "publishConfig": {
-    "access": "public"
   }
 }

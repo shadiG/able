@@ -9,6 +9,26 @@ The Able concepts from the Dart package, for TypeScript and React:
 
 The behavior both ports share is specified in [`../spec`](../spec/README.md).
 
+## Install (from GitHub, not npm)
+
+These packages are not published to npm; they live only in this repository. Each release is a
+`js-v*` tag, and the release workflow attaches both packages to that GitHub Release as tarballs:
+
+```sh
+npm install \
+  https://github.com/shadiG/able/releases/download/js-v0.1.0/shadig-able-core-0.1.0.tgz \
+  https://github.com/shadiG/able/releases/download/js-v0.1.0/shadig-able-react-0.1.0.tgz
+```
+
+For a private repository, download the two `.tgz` files from the release page (or with
+`gh release download js-v0.1.0 -R shadiG/able`) and install them by path. To build them yourself
+instead: `cd js && npm ci && npm run build && npm pack -w @shadig/able-core -w @shadig/able-react`.
+
+To cut a release: bump `version` in both `packages/*/package.json`, then push a tag
+`git tag js-v0.1.1 && git push origin js-v0.1.1`.
+
+Both packages are marked `"private": true`, so `npm publish` refuses them by accident.
+
 ## The state rule
 
 Every field of a store's state is a `Fetchable` named `...F` or a `Progressable` named `...P`.
