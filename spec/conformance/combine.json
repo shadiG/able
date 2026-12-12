@@ -1,0 +1,14 @@
+{
+  "description": "Combining states. Inputs are state names; expected is the combined state. Every Able port must pass these (ADR-006: error, then idle, then busy, then success).",
+  "cases": [
+    { "inputs": [], "expected": "success" },
+    { "inputs": ["success"], "expected": "success" },
+    { "inputs": ["success", "success"], "expected": "success" },
+    { "inputs": ["busy", "success"], "expected": "busy" },
+    { "inputs": ["idle", "busy"], "expected": "idle" },
+    { "inputs": ["idle", "success"], "expected": "idle" },
+    { "inputs": ["busy", "error"], "expected": "error" },
+    { "inputs": ["idle", "error"], "expected": "error" },
+    { "inputs": ["success", "busy", "idle", "error"], "expected": "error" }
+  ]
+}

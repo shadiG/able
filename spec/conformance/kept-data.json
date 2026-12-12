@@ -1,0 +1,11 @@
+{
+  "description": "Kept data (ADR-007). 'value' and 'previous' are Fetchables written as {state, data?, kept?}; 'result' is value.keepingDataOf(previous).",
+  "cases": [
+    { "value": { "state": "busy" }, "previous": { "state": "success", "data": 1 }, "result": { "state": "busy", "kept": 1 } },
+    { "value": { "state": "error" }, "previous": { "state": "success", "data": 1 }, "result": { "state": "error", "kept": 1 } },
+    { "value": { "state": "busy" }, "previous": { "state": "busy", "kept": 1 }, "result": { "state": "busy", "kept": 1 } },
+    { "value": { "state": "success", "data": 2 }, "previous": { "state": "success", "data": 1 }, "result": { "state": "success", "data": 2 } },
+    { "value": { "state": "idle" }, "previous": { "state": "success", "data": 1 }, "result": { "state": "idle" } },
+    { "value": { "state": "busy" }, "previous": { "state": "idle" }, "result": { "state": "busy" } }
+  ]
+}

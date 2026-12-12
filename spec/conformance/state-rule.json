@@ -1,0 +1,12 @@
+{
+  "description": "The state rule. Each field is {name, kind} where kind is fetchable, progressable, plain or getter. 'valid' says whether a store must accept the state.",
+  "cases": [
+    { "fields": [{ "name": "itemsF", "kind": "fetchable" }, { "name": "saveP", "kind": "progressable" }], "valid": true },
+    { "fields": [{ "name": "count", "kind": "plain" }], "valid": false },
+    { "fields": [{ "name": "countF", "kind": "plain" }], "valid": false },
+    { "fields": [{ "name": "items", "kind": "fetchable" }], "valid": false },
+    { "fields": [{ "name": "itemsF", "kind": "progressable" }], "valid": false },
+    { "fields": [{ "name": "saveP", "kind": "fetchable" }], "valid": false },
+    { "fields": [{ "name": "dateF", "kind": "getter" }], "valid": false }
+  ]
+}
