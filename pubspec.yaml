@@ -4,6 +4,8 @@ description: >-
   Progressable value types, AbleCubit execution helpers, and widgets that
   render them.
 version: 0.3.0
+# Distributed from GitHub only (git dependency + tags), never pub.dev.
+publish_to: 'none'
 
 environment:
   # material_ui (Flutter's Material library, moved out of the SDK in 3.47)
