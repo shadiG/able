@@ -1,7 +1,7 @@
 import 'package:country_listing/domain/business/country/country_cubit.dart';
 import 'package:country_listing/domain/repository/country_repository.dart';
 import 'package:country_listing/presentation/view/country_list/country_list_view.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class CountryListingApp extends StatelessWidget {

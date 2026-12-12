@@ -1,5 +1,5 @@
 import 'package:able/src/progressable/export.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Builds the button itself from the effective [onPressed] (null while busy)
 /// and [child] (the spinner while busy).

@@ -1,7 +1,7 @@
 import 'package:able/src/common/able_config.dart';
 import 'package:able/src/fetchable/export.dart';
 import 'package:able/src/widgets/common.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 abstract class BaseFetchableWidget<D> extends StatelessWidget {
   final Fetchable<D> fetchable;

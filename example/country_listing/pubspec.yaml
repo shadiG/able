@@ -5,11 +5,12 @@ publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: '>=3.0.0 <4.0.0'
+  sdk: '>=3.13.0 <4.0.0'
 
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.13.0
   able:
     path: ../..
   built_collection: ^5.1.1

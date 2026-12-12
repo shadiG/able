@@ -33,6 +33,11 @@ class ContactState {
 }
 ```
 
+Also wrong, for the same reason: a single plain field such as `int get dateF` or
+`bool get isEditing` on a cubit state. Every state field is a `Fetchable<D>` or a `Progressable`
+([[state-management]], "The state field rule"). **Enforced:** `able_lints` reports it as the error
+`able_state_field_not_able`.
+
 This reintroduces the exact bug class `able` exists to prevent — invalid combinations
 (`isLoading: true` with a non-null `error`), no shared vocabulary with `combineNF`/`anyBusy`/
 `FetchableWidget`, and every screen reinventing its own state machine. Use `Fetchable<T>`/

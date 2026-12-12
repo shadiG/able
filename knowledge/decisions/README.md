@@ -18,6 +18,7 @@ instead of inventing a plausible-sounding rationale.
 | [ADR-006](ADR-006-errors-win-when-combining.md) | Errors take precedence when combining states | Accepted |
 | [ADR-007](ADR-007-kept-data-on-busy-and-error.md) | Busy and error `Fetchable`s can keep earlier data | Accepted |
 | [ADR-008](ADR-008-lints-as-analyzer-plugin.md) | Lints ship as an `analysis_server_plugin` package | Accepted |
+| [ADR-009](ADR-009-state-fields-are-fetchable-or-progressable.md) | State fields are only `Fetchable`/`Progressable`, enforced by a lint | Accepted |
 
 ## What is *not* here
 

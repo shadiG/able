@@ -1,3 +1,41 @@
+## 0.3.0
+
+The state rule is now enforced, plus hardening and a few features. Tests are in
+`test/hardening_test.dart` and `able_lints/test/rules_test.dart`.
+
+### Breaking
+* Requires Dart 3.13 and Flutter 3.47: Material widgets now come from `package:material_ui`
+  (`package:flutter/material.dart` is deprecated). `built_collection` 5 and 6 are both accepted.
+* `withRetry` throws `ArgumentError` for invalid arguments in release builds too (was an assert).
+
+### Added
+* **`able_state_field_not_able`** (error) and **`able_state_field_suffix`** (warning) in
+  `able_lints`: every `AbleCubit` state field must be a `Fetchable<D>` or a `Progressable`, named
+  with an `F`/`P` suffix. See ADR-009 and `CONTRIBUTING.md`.
+* `debounce:` on `executeF`/`executeSF`/`executeP`/`executeSP` (with a `key`).
+* `AbleCubit.isExecuting(key)`.
+* `FetchableSelector<C, S, D>`: a `BlocSelector` + `FetchableWidget` in one widget.
+* `withRetry(jitter:, random:)`.
+
+### Fixed / hardened
+* Finished `execute*` subscriptions were kept until the cubit closed; they are now released when
+  their stream is done (a long-lived business cubit no longer grows with every call).
+* `ExceptionHandler.handleException` runs handlers on a copy (a handler may unsubscribe itself)
+  and isolates a throwing handler; the error goes to the zone. Subscribing the same handler twice
+  no longer calls it twice.
+* An `AbleObserver` that throws no longer breaks `rebuild` or error reporting.
+* `Stream<Fetchable>.asFuture` / `Stream<Progressable>.asFuture` complete with a `StateError` when
+  the stream ends without a result, instead of never completing.
+* The default `FetchablePagedListWidget` error footer no longer renders the raw exception text,
+  which could leak server or stack details to users; it uses `Able.configs.errorWidget` or a
+  generic message.
+* `PagedList.append` ends the list when a source returns no items and the same cursor, instead of
+  requesting the same page forever.
+* `ProgressablesResultPresenter` no longer calls `onSuccess` after its widget is disposed.
+* Machine-specific Flutter files with local paths (`local.properties`, `Generated.xcconfig`,
+  `ephemeral/`) are no longer tracked.
+* CI runs with read-only repository permissions.
+
 ## 0.2.0
 
 New features. Each has tests in `test/features_test.dart`; docs are in `rules/patterns.md`

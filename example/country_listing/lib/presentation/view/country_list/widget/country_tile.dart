@@ -1,6 +1,6 @@
 import 'package:country_listing/domain/entity/country.dart';
 import 'package:country_listing/presentation/extension/int_extension.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CountryTile extends StatelessWidget {
   const CountryTile({

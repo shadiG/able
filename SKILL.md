@@ -15,6 +15,10 @@ stream-execution helpers) plus two immutable async-state wrappers, `Fetchable<D>
 `AbleCubit`; every piece of async state is a `Fetchable`/`Progressable`, never a hand-rolled
 loading/error/data trio.
 
+**Hard rule (enforced by `able_lints`, ADR-009): every field of an `AbleCubit` state is a
+`Fetchable<D>` or a `Progressable`, named with an `F`/`P` suffix. Never write `int get dateF`,
+`bool get isEditing` or a nullable `Fetchable` on a state; wrap the value (`x.asFetchable()`).**
+
 This repository is also structured to be **the source of truth for this project's architectural
 knowledge** — not any single conversation's memory. A fresh session with no prior context should
 be able to read this file, follow it into `rules/` and `knowledge/`, and implement a change
@@ -24,7 +28,8 @@ consistently with everything established so far. That is this file's job.
 lib/                  The package itself — always authoritative for exact behavior.
 lib/testing.dart      Test-only matchers (isSuccessF, isErrorP, ...) — import from tests only.
 test/                 Regression tests (0.1.0 fixes), feature tests (0.2.0), presenter tests.
-able_lints/           Analyzer plugin: three warnings for the most common Able mistakes.
+able_lints/           Analyzer plugin: the state-field rule (an error) plus warnings for common mistakes.
+CONTRIBUTING.md       The state rule and the pre-PR checks, for every contributor.
 .github/workflows/    CI: package, able_lints and both examples.
 example/
   counter/             Smallest possible AbleCubit app.

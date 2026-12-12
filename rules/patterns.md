@@ -638,8 +638,11 @@ Starting an `execute*` call with a `key` first cancels the running call with the
 the latest one reaches `then:`, and a slow response to an old query can't overwrite a newer one.
 `cancelExecution(key)` cancels without starting another. Different keys run side by side. For a
 *derived* value computed from state instead of a method call, use `switchMapOnSuccessF` (item 11).
-To wait for typing to pause, debounce the source with rxdart's `debounceTime` before
-`switchMapOnSuccessF`.
+To wait for typing to pause, add `debounce:` (0.3.0): the call starts only after that long, and a
+newer call with the same key replaces a waiting one, so typing "flutter" fires one search:
+`executeF(() => repo.search(q), key: #search, debounce: const Duration(milliseconds: 300), then: ...)`.
+`debounce` needs a `key`. `isExecuting(#search)` tells whether a keyed call is still running. For
+a derived stream, debounce the source with rxdart's `debounceTime` before `switchMapOnSuccessF`.
 
 Cancelling stops the result from reaching state; it does not stop the `Future` itself. Don't use it
 to "cancel" a write the user expects to happen.
@@ -666,7 +669,8 @@ to use the app's own button. Use it instead of hand-writing `onPressed: saveP.bu
   with `ProgressableButton`.
 - `withRetry(() => repository.fetchAll(), maxAttempts: 3, retryIf: (e) => e is NetworkException)`
   retries with exponential backoff; compose it inside `futureAsFetchable`. Only retry errors that
-  can succeed on a second try.
+  can succeed on a second try. Pass `jitter: 0.3` when many clients may fail at once, so they
+  don't all retry at the same instant. Invalid arguments throw `ArgumentError`, in release too.
 - `combineAllF(listOfFetchables)` / `combineAllP(...)` (and `*Streams`) combine any number of
   same-typed values into `Fetchable<BuiltList<T>>` / `Progressable`, instead of nesting
   `combine9F` calls.
@@ -690,10 +694,11 @@ app-wide logging and analytics rather than adding logging to each cubit.
 
 ## 27. Linting the common mistakes: `able_lints`
 
-`able_lints/` is an analyzer plugin with three warnings: `able_then_without_rebuild`
-([[anti-patterns]] #1), `able_mirror_missing_take_once_false` (#4) and
-`able_mirror_missing_distinct` ([[cubits]], `.distinct()`). Enable it in the app's
-`analysis_options.yaml`:
+`able_lints/` is an analyzer plugin with five rules: `able_state_field_not_able` (an error: a state
+field that is not a `Fetchable`/`Progressable`, [[state-management]]), `able_state_field_suffix`
+(a missing `F`/`P` suffix), `able_then_without_rebuild` ([[anti-patterns]] #1),
+`able_mirror_missing_take_once_false` (#4) and `able_mirror_missing_distinct` ([[cubits]],
+`.distinct()`). Every app that uses `able` MUST enable it in its `analysis_options.yaml`:
 
 ```yaml
 plugins:
@@ -703,6 +708,19 @@ plugins:
 
 The warnings show in the IDE and in `dart analyze`. `flutter analyze` does not run analyzer
 plugins, so CI should run `dart analyze` (as `.github/workflows/ci.yml` does for the examples).
+
+## 28. Rendering one field of a cubit: `FetchableSelector`
+
+```dart
+FetchableSelector<CountryDetailViewCubit, CountryDetailViewState, Country>(
+  select: (state) => state.countryF,
+  buildSuccess: (context, country) => Text(country.name),
+)
+```
+
+A `BlocSelector` around a `FetchableWidget` (0.3.0): it rebuilds only when the selected field
+changes, not on every state change of the cubit. Takes the same `buildError`/`buildBusy`/
+`treatIdleAsBusy`/`showLatestDataWhileBusy` as `FetchableWidget`, and an optional `cubit:`.
 
 ## Related knowledge
 

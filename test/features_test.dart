@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:able/testing.dart';
 import 'package:able/able.dart';
 import 'package:built_collection/built_collection.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class _State {
@@ -457,7 +457,9 @@ void main() {
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
 
       await tester.pumpWidget(build(Fetchable<PagedList<int>>.error('offline').keepingDataOf(pages.asFetchable())));
-      expect(find.text('offline'), findsOneWidget);
+      // The default footer never shows the raw error.
+      expect(find.text('offline'), findsNothing);
+      expect(find.text("Couldn't load more."), findsOneWidget);
       await tester.tap(find.text('Retry'));
       expect(retries, 1);
     });
@@ -473,7 +475,7 @@ void main() {
           buildItem: (_, v) => Text('item $v'),
           buildEmpty: (_) => const Text('empty'),
           buildError: null,
-          separatorBuilder: (_, __) => const Divider(),
+          separatorBuilder: (_, _) => const Divider(),
         ),
       ])));
       expect(find.byType(Divider), findsNWidgets(2));

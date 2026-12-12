@@ -5,7 +5,7 @@ import 'package:country_listing/presentation/view/country_detail/country_detail_
 import 'package:country_listing/presentation/view/country_list/cubit/country_list_view_cubit.dart';
 import 'package:country_listing/presentation/view/country_list/widget/country_tile.dart';
 import 'package:country_listing/presentation/view/country_list/widget/filter_bar.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class CountryListView extends StatefulWidget {
@@ -179,7 +179,7 @@ class _Message extends StatelessWidget {
         children: [
           Icon(icon, size: 48, color: Theme.of(context).colorScheme.outline),
           Text(text, textAlign: TextAlign.center),
-          if (action != null) action!,
+          ?action,
         ],
       ),
     );
